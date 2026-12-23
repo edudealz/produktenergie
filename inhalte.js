@@ -13,7 +13,7 @@ const LINKS = {
 const BEITRAEGE = [
   {
     titel: "Energy Trend Radar",
-    text: "29 PV-Trends in vier Ringen: Was jetzt ins Projekt gehört und was warten kann. Interaktiv, mit Quellen und offenem Code.",
+    text: "29 PV-Trends für Solarteure in vier Ringen: Was jetzt ins Angebot gehört und was warten kann. Interaktiv, mit Quellen und offenem Code.",
     kategorie: "KI-Projekte",
     link: "#trend-radar"
   },

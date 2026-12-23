@@ -1,6 +1,6 @@
 # Energy Trend Radar
 
-Interaktiver Trendradar für Energietechnologien, zuerst für Photovoltaik. Entwickelt mit Claude.
+Interaktiver Trendradar für Energietechnologien, zuerst für Photovoltaik aus Sicht von Solarteuren. Entwickelt mit Claude.
 
 Der Radar zeigt 29 Trends in vier Ringen (Handeln, Vorbereiten, Erkunden, Beobachten) und vier Segmenten. Zu jedem Trend stehen Begründung, Empfehlung und, wo vorhanden, die Quelle dabei.
 
@@ -27,4 +27,4 @@ Für eine neue Technologie, etwa Windkraft, legst du in `RADARS` einen weiteren 
 
 ## Grenzen
 
-Ringe und Bewegungen sind redaktionelle Einschätzungen aus Sicht eines europäischen Projektentwicklers, Stand Dezember 2026. Trends ohne Link beruhen nur auf Einschätzung.
+Ringe und Bewegungen sind redaktionelle Einschätzungen aus Sicht von Solarteuren in Deutschland, Stand 23. Dezember 2026. Trends ohne Link beruhen nur auf Einschätzung.

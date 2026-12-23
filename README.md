@@ -6,7 +6,7 @@ KI-Projekte für alle, die Produkte in der Energiewirtschaft entwickeln. Website
 
 | Projekt | Was es macht |
 | --- | --- |
-| [Energy Trend Radar](energy-trend-radar/) | Ordnet 29 PV-Trends danach, was jetzt zu tun ist und was warten kann |
+| [Energy Trend Radar](energy-trend-radar/) | Ordnet 29 PV-Trends aus Sicht von Solarteuren danach, was jetzt zu tun ist und was warten kann |
 
 ## Website ändern
 
