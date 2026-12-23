@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Energy Trend Radar</title>
+<meta name="description" content="Interaktiver Trendradar für Photovoltaik: 29 Trends in vier Ringen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Figtree;src:url(../schrift/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#212F46;--panel:#fff;--soft:#4d5a70;--line:#212F4633;
+--r0:#212F46;--r1:#599045;--r2:#a9c99c;--r3:#e0ecd9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,Arial,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:auto;padding:24px max(16px,4vw)}
+header{padding-bottom:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 6px}
+h2{font-size:28px;line-height:1.1;font-weight:800;margin:0 0 8px}
+h3{font-size:20px;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:6px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.tools label{display:grid;gap:3px;font-weight:600;font-size:14px;flex:1 1 190px}
+.tools select,.tools input{width:100%;background:var(--panel);border:1.5px solid var(--ink);padding:0 12px;font-weight:400;font-size:16px}
+option{background:var(--panel)}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.names{display:flex;justify-content:space-between;gap:16px;font-weight:700;line-height:1.2}
+.names span{max-width:12em}.names span+span{text-align:right}
+svg{display:block;width:100%;height:auto;margin:6px 0}
+svg text{font-family:Figtree,Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.b{cursor:pointer}.b:focus{outline:none}
+.b path,.b circle{fill:#fff;stroke:#212F46;stroke-width:2}
+.b text{fill:#212F46}
+.b:hover circle,.b:hover path{fill:#fbe9b0}
+.b:focus-visible circle{stroke-width:6}
+.b.on circle,.b.on path{fill:#F2C63F;stroke-width:4}
+.b.off{opacity:.22}
+#card{background:#eef4ea;padding:24px;border-radius:8px}
+#card dl{margin:0}#card dt{font-weight:700;margin-top:12px}#card dd{margin:0}
+#card a{color:inherit}#card h2,.rings span,.names{overflow-wrap:break-word;hyphens:auto}
+.meta{color:var(--soft);font-weight:600}
+.key{margin-top:18px;font-size:15px}.key b{font-weight:700}
+.nav{display:flex;gap:8px;margin-top:18px}
+.nav button{flex:1;background:none;border:1.5px solid var(--ink);cursor:pointer;font-weight:600}
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+.rings section{border-top:10px solid var(--c);padding-top:12px}
+.rings p{font-size:15px;color:var(--soft)}
+.rings button{display:grid;grid-template-columns:2em 1fr;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;cursor:pointer;line-height:1.3}
+.rings button:hover span{text-decoration:underline}.rings button b{font-weight:800}
+.rings button.on{font-weight:800}
+footer{font-size:14px;color:var(--soft)}
+#tip{position:fixed;pointer-events:none;background:#212F46;color:#fff;padding:5px 10px;border-radius:5px;font-size:14px;font-weight:600;z-index:5;max-width:240px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.rings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rings{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Energy Trend Radar</h1>
+<p id="scope"></p>
+<div class="tools">
+<label>Technologie<select id="tech"></select></label>
+<label>Bewegung<select id="move"><option value="">Alle Trends</option><option value="1">Nach innen</option><option value="0">Stabil</option><option value="-1">Nach außen</option></select></label>
+<label>Suche<input id="find" type="search" placeholder="z. B. Speicher, Tandem"></label>
+</div>
+</header>
+<main>
+<div class="top">
+<div>
+<div class="names"><span id="n0"></span><span id="n1"></span></div>
+<svg id="radar" viewBox="0 0 820 820" role="group" aria-label="Trendradar mit vier Ringen"></svg>
+<div class="names"><span id="n3"></span><span id="n2"></span></div>
+<p class="key" id="count" role="status"></p>
+<p class="key">Je näher an der Mitte, desto eher handeln. Die Spitze am Punkt zeigt die Richtung: <b>nach innen</b> gewinnt der Trend an Bedeutung, <b>nach außen</b> verliert er sie, ohne Spitze ist er stabil.</p>
+</div>
+<div><article id="card" aria-live="polite"></article>
+<div class="nav"><button id="prev" type="button">Voriger Trend</button><button id="next" type="button">Nächster Trend</button></div></div>
+</div>
+<h2 style="margin-top:48px">Alle Trends nach Ring</h2>
+<div class="rings" id="rings"></div>
+</main>
+<footer><p>Ringe und Bewegungen sind redaktionelle Einschätzungen aus Sicht eines europäischen Projektentwicklers, Stand Dezember 2026. Zahlen stammen aus den verlinkten Artikeln, ITRPV-Zahlen sind Prognosen der Branchen-Roadmap. Trends ohne Link beruhen nur auf Einschätzung.</p></footer>
+<div id="tip" hidden></div>
+<script>
+{
+/* ---------- DATEN ----------
+Neue Technologie: in RADARS einen Eintrag mit derselben Struktur anlegen, dann ist sie auswählbar.
+Trend: [Name, Segment 0-3, Ring 0-3, Bewegung 1 innen / 0 stabil / -1 außen, was es ist, warum hier, was tun, Quelle] */
+const RINGS=[['Handeln','Bewährt und jetzt relevant. In laufende Projekte einbauen.'],['Vorbereiten','Wird zum Standard. Testen, Lieferanten prüfen, Anforderungen festlegen.'],['Erkunden','Vielversprechend, aber offen. Studien oder kleine Tests machen.'],['Beobachten','Früh oder Nische. Einmal im Jahr prüfen.']];
+const SRC={
+itrpv:['TaiyangNews zur ITRPV 2026 (Englisch)','https://taiyangnews.info/technology/itrpv-expects-topcon-to-lead-as-bc-and-tandem-technologies-expand'],
+neg:['pv magazine, September 2026 (Spanisch)','https://www.pv-magazine.com/2026/09/01/el-aumento-de-los-precios-negativos-redefine-las-senales-de-mercado-para-la-solar-el-almacenamiento-y-los-ppas-en-europa/'],
+bc:['pv magazine, Dezember 2026 (Englisch)','https://www.pv-magazine.com/2026/12/11/the-next-evolution-for-solar-cells/'],
+alone:['pv magazine, Dezember 2026 (Englisch)','https://www.pv-magazine.com/2026/12/05/standalone-pv-is-pretty-much-dead-in-germany/'],
+spe:['SolarPower Europe, IEA PVPS (Englisch)','https://iea-pvps.org/about-iea-pvps/members/spe/']};
+const RADARS={
+pv:{name:'Photovoltaik (PV)',scope:'Photovoltaik: Bei welchen Trends du jetzt handeln solltest und welche warten können.',
+segments:['Zellen und Module','Anlagen- und Systemdesign','Netz, Speicher und Digitales','Markt und Regulierung'],
+trends:[
+['TOPCon-Module',0,0,0,'N-Typ-Siliziumzellen mit passiviertem Tunneloxid-Kontakt, heute der gängige Modultyp.','Rund 75 % der Produktion kristalliner Siliziumzellen im Jahr 2025, PERC lag bei rund 14 %. Die ITRPV erwartet für 2026 einen Modulwirkungsgrad von 23,9 % in der Massenproduktion.','In Ausschreibungen als Standard setzen. Degradationsgarantien vergleichen, nicht nur den Preis pro Watt.','itrpv'],
+['Bifaziale Module',0,0,0,'Module, die auch das auf die Rückseite reflektierte Licht nutzen.','Ausgereift und breit verfügbar. Der Mehrertrag hängt von Bodenreflexion, Montagehöhe und Reihenabstand ab.','Rückseitenertrag je Standort modellieren und mit gemessener Albedo prüfen.'],
+['Rückkontakt-Module',0,1,1,'Alle elektrischen Kontakte liegen auf der Rückseite, vorne verschattet nichts.','Rund 10 % des Modulmarkts 2026. Prognosen für 2030 reichen von rund 30 % bis 60 %.','Zwei Lieferanten qualifizieren und dort testen, wo Fläche knapp ist, etwa auf Dächern.','bc'],
+['Perowskit-Silizium-Tandem',0,2,1,'Eine Perowskitschicht auf dem Silizium nutzt mehr vom Lichtspektrum.','Die ITRPV erwartet für 2028 einen Modulwirkungsgrad von 27,4 % und ab etwa 2028 nennenswerte Mengen. Offen ist die Langzeitstabilität im Freien.','Felddaten und Garantiebedingungen verfolgen. Ein kleines Testfeld erwägen.','itrpv'],
+['Kupfer-Metallisierung',0,2,1,'Kupfer ersetzt Silberkontakte und senkt so die Materialkosten.','Silber ist ein großer Kostenblock der Zelle. Kupfer wirft aber Fragen zu Korrosion und Zuverlässigkeit auf.','Lieferanten nach der Metallisierung fragen und verlängerte Feuchte-Wärme-Tests anfordern.'],
+['Heterojunction (HJT)',0,2,-1,'Kristallines Silizium, kombiniert mit dünnen amorphen Schichten.','Die ITRPV sieht HJT 2026 mit 23,9 % beim gleichen Modulwirkungsgrad wie TOPCon. Die höheren Prozesskosten sind deshalb schwer zu rechtfertigen.','Nur kaufen, wo sich der niedrige Temperaturkoeffizient auszahlt.','itrpv'],
+['Organische und flexible PV',0,3,0,'Leichte, biegsame Dünnschichtmodule für Flächen, die kein Glas tragen können.','Geringerer Wirkungsgrad und kürzere Lebensdauer halten sie in der Nische.','Einmal im Jahr für Leichtbaudächer prüfen.'],
+['Einachsige Nachführung',1,0,0,'Modulreihen folgen der Sonne von Ost nach West.','In sonnigen Regionen bewährt, verbreitert die tägliche Erzeugungskurve. In hohen Breiten lohnt sie sich weniger.','Mit fester Aufständerung nach erzieltem Erlös vergleichen, nicht nur nach Jahresertrag.'],
+['Agri-PV',1,1,1,'Ackerbau oder Tierhaltung und Solarstrom auf derselben Fläche.','Entschärft Flächenkonflikte und kann Genehmigungen erleichtern. Kosten und Regeln unterscheiden sich stark je Land.','Ein Pilotprojekt mit einem Landwirt entwickeln und die Ertragsmessung früh festlegen.','spe'],
+['Vertikale und Ost-West-Anlagen',1,1,1,'Anlagen, die morgens und abends mehr erzeugen.','Verschiebt die Erzeugung weg vom Preistief am Mittag.','Diese Varianten in den üblichen Ertrags- und Erlösvergleich aufnehmen.'],
+['Repowering alter Anlagen',1,1,1,'Alte Module und Wechselrichter an bestehenden Standorten ersetzen.','Ältere Standorte haben schon Fläche und Netzanschluss, oft die knappsten Güter.','Portfolio nach Alter, Netzkapazität und verbleibender Förderung ordnen.'],
+['Schwimmende PV',1,2,0,'Anlagen auf Stauseen, Baggerseen und später auf dem Meer.','Auf Binnengewässern funktioniert es. Verankerung, Haltbarkeit und Genehmigung brauchen noch Lösungen je Standort.','Künstliche Seen in der Nähe bestehender Netzanschlüsse prüfen.','spe'],
+['Gebäudeintegrierte PV',1,2,0,'Module, die Fassaden- oder Dachmaterial ersetzen.','Attraktiv in dichten Städten, gebremst durch Kosten, Brandschutz und Sonderanfertigungen.','Mit einem Architekturbüro oder Fassadenhersteller ein Referenzgebäude umsetzen.','spe'],
+['Robotergestützte Montage',1,2,1,'Maschinen, die Module auf großen Flächen tragen, platzieren und befestigen.','Könnte den Personalmangel lindern, vor allem auf großen, ebenen Flächen.','Beim nächsten Großprojekt eine Vorführung von Baufirmen anfordern.'],
+['Fahrzeugintegrierte PV',1,3,0,'Solarzellen in Autos, Lkw und Anhängern.','Die kleine Fläche begrenzt den Ertrag. Kühlanhänger sind der plausiblere Einsatz.','Nichts tun außer einmal im Jahr prüfen.','spe'],
+['Batteriespeicher am PV-Standort',2,0,1,'Batteriespeicher, die sich Standort und Netzanschluss mit der PV-Anlage teilen.','Negative Preise und Abregelung machen PV ohne Speicher in mehreren großen europäischen Märkten schwer finanzierbar.','In jedes neue Projekt eine Speicheroption aufnehmen und an bestehenden Standorten Platz reservieren.','alone'],
+['KI-Prognose und Einsatzplanung',2,0,1,'Prognosen mit maschinellem Lernen steuern Handel und Speicherfahrpläne.','Bessere Prognosen senken die Ausgleichskosten. Ihr Wert steigt mit den Preisschwankungen.','Zwei Prognoseanbieter mit eigenen Anlagendaten vergleichen.'],
+['Netzbildende Wechselrichter',2,1,1,'Wechselrichter, die Spannung und Frequenz selbst vorgeben, statt dem Netz zu folgen.','Erste Produkte kommen auf den Markt. Sie stützen Netze mit weniger konventionellen Kraftwerken.','Netzbildende Fähigkeit in neuen Speicherausschreibungen abfragen und Netzanschlussregeln verfolgen.','spe'],
+['DC-gekoppelte Hybridanlagen',2,1,1,'PV und Batterie teilen sich auf der Gleichstromseite einen Wechselrichter.','Spart Umwandlungsverluste und nutzt sonst abgeregelte Energie, schränkt aber die Betriebsweise ein.','Beim nächsten Hybridprojekt AC- und DC-Kopplung vergleichen.'],
+['Cybersicherheit von Wechselrichtern',2,1,1,'Schutz fernsteuerbarer Wechselrichter und Monitoring-Plattformen.','Viele kleine vernetzte Geräte bilden zusammen kritische Infrastruktur.','Fernzugriffe aller Standorte erfassen und Sicherheitsklauseln in den Einkauf aufnehmen.'],
+['Virtuelle Kraftwerke',2,1,1,'Dach-PV, Batterien und flexible Lasten werden zu einer handelbaren Einheit gebündelt.','Technisch reif. Das Tempo bestimmen Smart-Meter-Rollout und Marktzugang.','Mit einer kleinen Kundengruppe eine Partnerschaft mit einem Aggregator testen.'],
+['Inspektion mit Drohne und KI',2,1,0,'Wärmebildflüge mit automatischer Fehlererkennung.','Findet Fehler schneller als ein Rundgang. Der Nutzen entsteht erst, wenn man auf die Ergebnisse reagiert.','Befunde direkt mit Wartungsaufträgen verknüpfen.'],
+['Wasserstoff direkt aus PV',2,3,-1,'PV-Anlagen versorgen Elektrolyseure ohne Netzanschluss.','Wenige Betriebsstunden machen den Wasserstoff teuer.','Neu bewerten, wenn Elektrolyseure deutlich billiger werden.'],
+['Negative Preise und Abregelung',3,0,1,'Überangebot am Mittag drückt die Großhandelspreise unter null.','In fünf großen europäischen Märkten gab es 2025 zusammen mehr als 13-mal so viele Stunden mit negativen Preisen wie 2022.','Jeden Business Case mit niedrigeren Marktwerten und abgeregelten Stunden durchrechnen.','neg'],
+['Hybride Stromlieferverträge (PPA)',3,1,1,'Verträge, die PV zusammen mit Speicher oder Wind als geformtes Profil verkaufen.','Käufer achten stärker auf den Lieferzeitpunkt. Reine PV fiel von über 55 % der europäischen Abschlüsse 2025 auf rund ein Drittel im ersten Halbjahr 2026.','Mit einem Abnehmer einen Mustervertrag für Hybrid-PPA entwerfen.','neg'],
+['Europäische Lieferketten',3,1,1,'Regeln und Ausschreibungen, die breiter gestreute oder europäische Komponenten belohnen.','Kriterien aus dem Net-Zero Industry Act bringen neben dem Preis weitere Faktoren in die Auktionen.','Herkunft der Komponenten erfassen und eine nicht chinesische Bezugsquelle qualifizieren.'],
+['Energy Sharing',3,2,1,'Nachbarn oder Gemeinschaften nutzen lokal erzeugten Solarstrom gemeinsam.','EU-Recht unterstützt es. Nationale Regeln und Abrechnung sind aber noch uneinheitlich.','Nationale Regeln verfolgen und die Abrechnung mit einer Gemeinschaft testen.'],
+['Modulrecycling',3,2,1,'Glas, Aluminium, Silizium und Silber aus alten Modulen zurückgewinnen.','Die Rücknahme ist in der EU Pflicht. Mengen und hochwertige Rückgewinnung sind noch begrenzt.','Entsorgungskosten einplanen und nach recyclingfähigen Modulen fragen.'],
+['Weltraum-PV',3,3,0,'Solarstrom im Orbit sammeln und zur Erde übertragen.','Noch im Forschungsstadium. Startkosten und Übertragung sind ungelöst.','Nichts tun außer einmal im Jahr prüfen.']
+]}
+};
+const PLANNED=['Windkraft','Batteriespeicher','Wasserstoff','Wärmepumpen','Intelligente Netze'];
+/* ---------- APP ---------- */
+const $=i=>document.getElementById(i),MOVE={1:'Nach innen',0:'Stabil','-1':'Nach außen'};
+const C=410,EDGE=[0,150,248,334,405],BLIP=[92,199,291,369];
+let st={tech:'pv',move:'',q:'',sel:15};
+const R=()=>RADARS[st.tech];
+const hit=t=>(st.move===''||t[3]===+st.move)&&(t[0]+' '+t[4]+' '+t[5]+' '+t[6]).toLowerCase().includes(st.q.trim().toLowerCase());
+const pol=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
+
+function draw(){
+ const k=$('radar').clientWidth<480?1.25:1,T=R().trends;
+ let h='';
+ for(let i=3;i>=0;i--)h+=`<circle cx="${C}" cy="${C}" r="${EDGE[i+1]}" style="fill:var(--r${i})"/>`;
+ h+=`<path d="M${C} 5V815M5 ${C}H815" stroke="#fff" stroke-width="3" opacity=".75"/>`;
+ RINGS.forEach((r,i)=>{const w=r[0].length*10*k+16,y=C-EDGE[i+1]+15;
+  h+=`<rect x="${C-w/2}" y="${y-12*k}" width="${w}" height="${24*k}" rx="4" fill="#212F46"/><text x="${C}" y="${y}" fill="#fff" font-size="${17*k}">${r[0]}</text>`});
+ for(let s=0;s<4;s++)for(let g=0;g<4;g++){
+  const L=T.map((t,i)=>i).filter(i=>T[i][1]===s&&T[i][2]===g),pad=(g?18:24)*Math.PI/180,span=Math.PI/2-2*pad;
+  L.forEach((i,j)=>{
+   const t=T[i],a=[Math.PI,1.5*Math.PI,0,.5*Math.PI][s]+pad+span*(L.length>1?j/(L.length-1):.5);
+   const [x,y]=pol(BLIP[g]+(L.length>3?(j%2?-20:16):0),a),r=20*k,d=(t[3]===1?a+Math.PI:a)*180/Math.PI;
+   h+=`<g class="b${i===st.sel?' on':''}${hit(t)?'':' off'}" data-i="${i}" tabindex="0" role="button" aria-label="${i+1}. ${t[0]}, ${RINGS[g][0]}, ${MOVE[t[3]]}">`+
+   (t[3]?`<path transform="translate(${x} ${y}) rotate(${d})" d="M${r*.6} ${-r*.75}L${r*1.55} 0L${r*.6} ${r*.75}Z"/>`:'')+
+   `<circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+1}" font-size="${19*k}">${i+1}</text></g>`})
+ }
+ $('radar').innerHTML=h;
+}
+function render(){
+ const T=R().trends,t=T[st.sel],s=SRC[t[7]];
+ $('scope').textContent=R().scope;
+ R().segments.forEach((n,i)=>$('n'+i).textContent=n);
+ const n=T.filter(hit).length;
+ $('count').textContent=n===T.length?`${n} Trends`:n?`${n} von ${T.length} Trends passen, die übrigen sind abgeblendet.`:'Kein Trend passt. Leere die Suche oder ändere den Filter „Bewegung“.';
+ draw();
+ $('card').innerHTML=`<h2>${st.sel+1}. ${t[0]}</h2><p class="meta">${RINGS[t[2]][0]}, Bewegung: ${MOVE[t[3]].toLowerCase()}<br>${R().segments[t[1]]}</p><p>${t[4]}</p><dl><dt>Warum hier?</dt><dd>${t[5]}</dd><dt>Was tun?</dt><dd>${t[6]}</dd><dt>Grundlage</dt><dd>${s?`<a href="${s[1]}">${s[0]}</a>`:'Einschätzung, keine Quelle verlinkt'}</dd></dl>`;
+ $('rings').innerHTML=RINGS.map((r,g)=>`<section style="--c:var(--r${g})"><h3>${r[0]}</h3><p>${r[1]}</p>${T.map((t,i)=>t[2]===g&&hit(t)?`<button type="button" data-i="${i}" class="${i===st.sel?'on':''}"><b>${i+1}</b><span>${t[0]}</span></button>`:'').join('')}</section>`).join('');
+}
+function pick(i){st.sel=i;render()}
+function step(d){const T=R().trends;let i=st.sel;for(let n=0;n<T.length;n++){i=(i+d+T.length)%T.length;if(hit(T[i]))return pick(i)}}
+function start(d){
+ if(d&&RADARS[d.tech]&&RADARS[d.tech].trends[d.sel])st={...st,...d};
+ $('tech').innerHTML=Object.entries(RADARS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('')+`<optgroup label="In Planung">${PLANNED.map(n=>`<option disabled>${n}</option>`).join('')}</optgroup>`;
+ $('tech').value=st.tech;$('move').value=st.move;$('find').value=st.q;render();
+}
+$('tech').onchange=e=>{st.tech=e.target.value;st.sel=0;render()};
+$('move').onchange=e=>{st.move=e.target.value;render()};
+$('find').oninput=e=>{st.q=e.target.value;render()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const blip=e=>e.target.closest('.b');
+const choose=b=>{const i=+b.dataset.i;pick(i);$('radar').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})};
+$('radar').onclick=e=>{const b=blip(e);if(b)choose(b)};
+$('radar').onkeydown=e=>{const b=blip(e);if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choose(b)}};
+$('radar').onpointermove=e=>{const b=blip(e),p=$('tip');p.hidden=!b||e.pointerType==='touch';if(!p.hidden){p.textContent=R().trends[b.dataset.i][0];p.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';p.style.top=e.clientY+16+'px'}};
+$('radar').onpointerleave=()=>$('tip').hidden=true;
+$('rings').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);$('card').scrollIntoView({block:'center'})}};
+let small=null;
+const ro=new ResizeObserver(()=>{const s=$('radar').clientWidth<480;if(s!==small){small=s;draw()}});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>st);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+ro.observe($('radar'));
+/* Meldet die Seitenhöhe an eine einbettende Website, damit der iframe mitwächst. */
+if(parent!==window){document.querySelector('h1').hidden=true;new ResizeObserver(()=>parent.postMessage({radarHeight:document.body.offsetHeight},'*')).observe(document.body)}
+}
+</script>
+</body>
+</html>

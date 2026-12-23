@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Produktenergie: KI-Produkte für die Energiewirtschaft</title>
+<meta name="description" content="Open-Source-Projekte und Praxiswissen für alle, die Energieprodukte entwickeln. Mit dem interaktiven Energy Trend Radar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Figtree;src:url(schrift/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--navy:#212F46;--green:#599045;--deep:#3f6d2f;--sun:#F2C63F;--g1:#8fb77f;--g2:#c3dab9;--g3:#e6f0e1;--soft:#4d5a70;--line:#d3d9e2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.55 Figtree,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+a{color:inherit}h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.08;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#31456a}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header .w{display:flex;align-items:center;gap:8px 24px;padding-block:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:38px;height:38px}
+header nav{display:flex;gap:4px 20px;flex:1}
+header nav a{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:7px}
+@media(max-width:640px){header nav{order:3;flex-basis:100%;justify-content:space-between}header .btn{margin-left:auto}}
+</style>
+<header><div class="w">
+<a class="logo" href="#start"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>Produktenergie</a>
+<nav aria-label="Hauptmenü"><a href="#start">Beiträge</a><a href="#trend-radar">KI-Projekte</a><a href="#ueber-mich">Über mich</a></nav>
+<a class="btn" href="#start" data-link="linkedin">Auf LinkedIn folgen</a>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#212F46" stroke-width="3.5"/><path d="M6 26a14 14 0 0 1 28 0Z" fill="#c3dab9"/><path d="M10.500 26a9.500 9.500 0 0 1 19 0Z" fill="#599045"/><path d="M15 26a5 5 0 0 1 10 0Z" fill="#F2C63F"/><path d="M4 26H36" stroke="#212F46" stroke-width="3.500"/></symbol></svg>
+
+<main>
+<div id="v-start">
+<style>
+.hero{text-align:center;padding-top:clamp(20px,4vw,44px)}
+.hero h1{font-size:clamp(34px,5.400vw,54px)}
+.hero .sub{font-size:clamp(19px,2.400vw,25px);line-height:1.3;color:var(--deep);font-weight:600;margin:12px auto 22px;max-width:44ch;text-wrap:balance}
+.big{min-height:52px;padding:0 24px;font-size:18px;margin-bottom:26px}
+.sunrise{display:block;width:100%;height:clamp(270px,36vw,430px);margin-top:4px}
+.sunrise text{font:600 16px Figtree,Arial,sans-serif;fill:#212F46;text-anchor:middle}
+@media(max-width:900px){.sunrise .far{display:none}.sunrise text{font-size:19px}}
+.by{background:var(--navy);color:#fff}
+.by .w{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding-block:14px}
+.by p{flex:1 1 240px}.by b{font-weight:700}
+.by a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:4px}
+</style>
+<section class="hero">
+<div class="w">
+<h1>KI-Produkte für die Energiewirtschaft</h1>
+<p class="sub">Open-Source-Projekte und Praxiswissen für alle, die Energieprodukte entwickeln</p>
+<a class="btn big" href="#trend-radar">Energy Trend Radar öffnen</a>
+</div>
+<svg class="sunrise" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Trendradar als aufgehende Sonne: innen Trends zum Handeln, außen Trends zum Beobachten">
+<circle cx="600" cy="440" r="420" fill="#e6f0e1"/><circle cx="600" cy="440" r="318" fill="#c3dab9"/><circle cx="600" cy="440" r="216" fill="#8fb77f"/><circle cx="600" cy="440" r="116" fill="#F2C63F"/>
+<g stroke="#fff" stroke-width="3" opacity=".8"><path d="M600 440L303 143M600 440L897 143"/></g>
+<circle cx="600" cy="440" r="116" fill="#F2C63F"/>
+<g id="blips"></g>
+</svg>
+</section>
+<div class="by"><div class="w"><p>Geschrieben von <b>Jan Bornemann</b></p><a href="#start" data-link="linkedin">LinkedIn</a><a href="#start" data-link="github">GitHub</a></div></div>
+
+<style>
+.feed{padding-block:36px 56px}
+.find{width:100%;height:52px;border:1.500px solid var(--line);border-radius:10px;padding:0 16px;font-size:17px;background:#fff}
+.find::placeholder{color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.tags button{min-height:44px;padding:0 16px;border:1.500px solid var(--navy);background:#fff;border-radius:8px;font-weight:600;cursor:pointer}
+.tags button:hover{background:var(--g3)}
+.tags button[aria-pressed=true]{background:var(--navy);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cards a{display:flex;flex-direction:column;border:1.500px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;background:#fff;transition:border-color .15s}
+.cards a:hover{border-color:var(--navy)}.cards a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.pic{position:relative;display:block}.pic svg{display:block;width:100%;height:auto}
+.pic span{position:absolute;left:14px;top:14px;background:var(--navy);color:#fff;border-radius:6px;padding:3px 11px;font-size:14px;font-weight:600}
+.txt{padding:18px 18px 20px;display:grid;gap:6px;flex:1;align-content:start}
+.txt h3{font-size:21px;line-height:1.22;font-weight:700}
+.txt p{color:var(--soft)}.txt .who{color:var(--navy);font-weight:600;font-size:15px;margin-top:6px}
+.first{grid-column:span 2}
+.solo{grid-column:1/-1}
+.first .txt h3{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.first{grid-column:auto}}
+</style>
+<section class="w feed" aria-label="Beiträge">
+<div id="filter"><input class="find" id="find" type="search" placeholder="Beiträge durchsuchen" aria-label="Beiträge durchsuchen">
+<div class="tags" id="tags"></div></div>
+<div class="cards" id="cards"></div>
+<p id="none" hidden>Kein Beitrag passt dazu. Leere die Suche oder wähle „Alle“.</p>
+</section>
+</div>
+
+<div id="v-trend-radar" hidden>
+<style>
+.head{background:var(--sun)}
+.head .w{padding-block:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.head h1{font-size:clamp(34px,5vw,52px);margin-bottom:12px}.head p{max-width:58ch;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media(max-width:760px){.head .w{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}
+#radar{display:block;width:100%;border:0;height:1500px}
+.steps{background:var(--g3);padding-block:44px}
+.steps h2{font-size:30px;margin-bottom:20px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.steps h3{font-size:20px;margin-bottom:4px}
+@media(max-width:760px){.steps ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="head"><div class="w"><div><h1>Energy Trend Radar</h1><p>Welche PV-Trends jetzt ins Projekt gehören und welche warten können: 29 Trends in vier Ringen, jeder mit Begründung und nächstem Schritt.</p></div><div class="acts"><a class="btn" href="#trend-radar" data-link="github">Code auf GitHub</a></div></div></section>
+<div class="w"><iframe id="radar" title="Interaktiver Energy Trend Radar"></iframe></div>
+<section class="steps"><div class="w"><h2>So nutzt du ihn für dein eigenes Thema</h2><ol>
+<li><h3>Repository kopieren</h3><p>Der Radar ist eine einzige HTML-Datei. Er läuft ohne Server und ohne Installation.</p></li>
+<li><h3>Trends eintragen</h3><p>Name, Segment, Ring, Bewegung, Begründung, Empfehlung und Quelle stehen oben im Datenblock.</p></li>
+<li><h3>Veröffentlichen</h3><p>GitHub Pages schaltet ihn kostenlos online. Danach kannst du ihn in jede Website einbetten.</p></li>
+</ol></div></section>
+</div>
+
+<div id="v-ueber-mich" hidden>
+<style>
+.me{padding-block:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.300fr) minmax(0,1fr);gap:32px 64px}
+.me h1{font-size:clamp(32px,4.600vw,48px);margin-bottom:18px}.me p{max-width:62ch;margin-bottom:14px;font-size:18px}
+.me aside{background:var(--navy);color:#fff;border-radius:14px;padding:28px;align-self:start}
+.me aside h2{font-size:24px;margin-bottom:12px}.me li{margin-bottom:10px}.me ul{margin:0;padding-left:20px}.me li::marker{color:var(--sun)}
+@media(max-width:760px){.me{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w me"><div><h1>Als AI PM gestalte ich, wie KI-Produkte die Energiewirtschaft verändern.</h1>
+<p>Ich bin Jan Bornemann und arbeite in der Produktentwicklung und Innovation der Energiewirtschaft. Meine Themen sind PV, Speicher, Ladeinfrastruktur und Wärme.</p>
+<p>Vorher war ich Product Owner in der Logistik-IT. Studiert habe ich internationales Vertriebs- und Einkaufsingenieurwesen, ein Jahr davon an der Tongji-Universität in Shanghai.</p>
+<p>Auf Produktenergie baue ich KI-Projekte öffentlich: mit Code, Quellen und dem, was nicht funktioniert hat.</p>
+<a class="btn" href="#trend-radar">Zum ersten Projekt</a></div>
+<aside><h2>Was du hier bekommst</h2><ul><li>KI-Projekte zum Kopieren, offen auf GitHub</li><li>Trends der Energiewirtschaft, eingeordnet nach Handlungsbedarf</li><li>Anleitungen aus der Sicht eines Produktmanagers</li></ul></aside></section>
+</div>
+</main>
+
+<style>
+footer{background:var(--navy);color:#fff;padding-block:40px 28px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.500fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h2{font-size:16px;font-weight:700;margin-bottom:4px;letter-spacing:0}
+footer .cols a:not(.logo){display:flex;align-items:center;min-height:40px;text-decoration:none}
+footer .cols a:not(.logo):hover{text-decoration:underline}
+footer .cols p{margin-top:12px;max-width:32ch;color:#d5dce8}
+footer .end{margin-top:28px;font-size:14px;color:#d5dce8}
+@media(max-width:760px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols>div:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="w"><div class="cols">
+<div><a class="logo" href="#start"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>Produktenergie</a><p>KI-Produkte für die Energiewirtschaft, offen gebaut.</p></div>
+<div><h2>Inhalte</h2><a href="#start">Beiträge</a><a href="#trend-radar">Energy Trend Radar</a></div>
+<div><h2>Mehr</h2><a href="#ueber-mich">Über mich</a><a href="https://www.chinergy.de">Chinergy</a></div>
+<div><h2>Rechtliches</h2><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+</div><p class="end">© 2026 Produktenergie</p></div></footer>
+
+<script src="inhalte.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),N='#212F46',G='#599045',S='#F2C63F',A='#8fb77f',B='#c3dab9',C='#e6f0e1';
+/* Radar im Kopf: [Name, Radius, Winkel, nur breit] */
+$('blips').innerHTML=[['KI-Prognosen',62,90],['Agri-PV',166,146,1],['Virtuelle Kraftwerke',166,90],['Repowering',166,34,1],['Perowskit-Tandem',267,143,1],['Modulrecycling',267,90],['Energy Sharing',267,40,1],['Organische PV',369,159,1],['Schwimmende PV',267,164,1],['Weltraum-PV',369,28,1],['Fahrzeug-PV',369,90]].map(([n,r,a,w])=>{const t=a*Math.PI/180,x=600+r*Math.cos(t),y=440-r*Math.sin(t);return `<g class="${w?'far':''}"><circle cx="${x}" cy="${y-10}" r="9" fill="${N}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+19}">${n}</text></g>`}).join('');
+const pic=(bg,b,h=200)=>`<svg viewBox="0 0 360 ${h}" aria-hidden="true"><rect width="360" height="${h}" fill="${bg}"/>${b}</svg>`;
+const dots=[[180,96],[140,128],[232,110],[96,92],[262,74],[150,58],[204,44],[60,128],[306,120],[118,32]];
+const RADAR=`<svg viewBox="0 0 744 260" aria-hidden="true"><rect width="744" height="260" fill="${S}"/>${[[330,C],[245,B],[165,G],[85,N]].map(([r,f])=>`<circle cx="372" cy="250" r="${r}" fill="${f}"/>`).join('')}<path d="M372 0V260" stroke="#fff" stroke-width="3" opacity=".8"/>${[[340,215,1],[410,208,16],[290,160,9],[452,148,17],[372,122,10],[225,130,4],[520,122,27],[318,48,5],[428,46,28],[98,196,7],[652,200,29],[590,70,15]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="17" fill="${n==16?S:'#fff'}" stroke="${N}" stroke-width="2.500"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Figtree,Arial" font-weight="700" font-size="16" fill="${N}">${n}</text>`).join('')}</svg>`;
+const PICS=[pic(G,`<rect x="60" y="52" width="240" height="180" rx="10" fill="#fff"/><path d="M60 62a10 10 0 0 1 10-10H290a10 10 0 0 1 10 10V78H60Z" fill="${N}"/><circle cx="76" cy="65" r="4" fill="${S}"/><circle cx="90" cy="65" r="4" fill="#fff"/><path d="M80 104h70M80 124h50M80 144h62M80 164h40" stroke="${A}" stroke-width="8" stroke-linecap="round"/><path d="M180 200a52 52 0 0 1 104 0Z" fill="${B}"/><path d="M206 200a26 26 0 0 1 52 0Z" fill="${S}"/>`,262),
+pic(B,[150,190,120,210,165,235].map((w,i)=>`<rect x="40" y="${60+i*21}" width="${w}" height="14" rx="3" fill="${i==5?S:i%2?G:N}"/>`).join('')),
+pic(N,`<path d="M30 165C90 165 110 60 180 60S270 165 330 165Z" fill="${S}"/><path d="M30 160C100 170 120 78 188 72S262 150 330 158" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 8"/><path d="M30 166H330" stroke="${A}" stroke-width="4"/>`),
+pic(S,`<path d="M0 160H360V200H0Z" fill="${G}"/>${[50,150,250].map((x,i)=>`<path d="M${x} 160V112L${x+32} 84L${x+64} 112V160Z" fill="#fff"/><path d="M${x-7} 116L${x+32} 80L${x+71} 116" fill="none" stroke="${N}" stroke-width="9"/><rect x="${x+24}" y="130" width="17" height="30" fill="${N}"/>`).join('')}<path d="M82 72C110 40 154 40 182 72C210 40 254 40 282 72" fill="none" stroke="${N}" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>`)];
+let k=0;
+const POSTS=BEITRAEGE.map((b,i)=>({t:b.titel,s:b.text,c:b.kategorie,u:b.link,first:i===0,p:b.link==="#trend-radar"?RADAR:PICS[k++%PICS.length]}));
+let cat='Alle',q='';
+const CATS=['Alle',...new Set(POSTS.map(p=>p.c))];
+$('filter').hidden=POSTS.length<4;
+const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function list(){
+ $('tags').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+ const L=POSTS.filter(p=>(cat==='Alle'||p.c===cat)&&(p.t+' '+p.s+' '+p.c).toLowerCase().includes(q.trim().toLowerCase()));
+ $('cards').innerHTML=L.map((p,i)=>`<a class="${p.first?(POSTS.length===1?'first solo':'first'):''}" href="${esc(p.u)}"><span class="pic">${p.p}<span>${esc(p.c)}</span></span><span class="txt"><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><p class="who">Jan Bornemann</p></span></a>`).join('');
+ $('none').hidden=L.length>0;
+}
+$('tags').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.textContent;list();[...$('tags').children].find(x=>x.textContent===cat).focus()}};
+$('find').oninput=e=>{q=e.target.value;list()};
+const V=['start','trend-radar','ueber-mich'];
+function show(){
+ const h=location.hash.slice(1),v=V.includes(h)?h:'start';
+ V.forEach(x=>$('v-'+x).hidden=x!==v);
+ document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='trend-radar'&&!$('radar').getAttribute('src'))$('radar').src='energy-trend-radar/index.html';
+ scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+addEventListener('message',e=>{if(e.source===$('radar').contentWindow&&e.data&&e.data.radarHeight>300)$('radar').style.height=Math.ceil(e.data.radarHeight)+'px'});
+document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u)a.href=u;else a.hidden=true});
+list();show();
+}
+</script>
+</body>
+</html>
