@@ -28,13 +28,16 @@ header .w{display:flex;align-items:center;gap:8px 24px;padding-block:12px;flex-w
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
 .logo svg{width:38px;height:38px}
 header nav{display:flex;gap:4px 20px;flex:1}
-header nav a{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
-header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:7px}
+header nav a,header summary{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+header nav a:hover,header nav a[aria-current],header summary:hover,header summary.on{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:7px}
+header details{position:relative}header summary{cursor:pointer;list-style:none;gap:8px}header summary::-webkit-details-marker{display:none}
+header summary::after{content:"";width:8px;height:8px;border:solid var(--navy);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}header details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+header details div{position:absolute;z-index:5;top:100%;left:-16px;width:230px;padding:6px 0;background:#fff;border:1.500px solid var(--navy);border-radius:10px}header details div a{padding:0 16px}header details div a:hover{background:var(--g3)}
 @media(max-width:640px){header nav{order:3;flex-basis:100%;justify-content:space-between}header .btn{margin-left:auto}}
 </style>
 <header><div class="w">
 <a class="logo" href="#start"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>Produktenergie</a>
-<nav aria-label="Hauptmenü"><a href="#start">Beiträge</a><a href="#trend-radar">KI-Projekte</a><a href="#ueber-mich">Über mich</a></nav>
+<nav aria-label="Hauptmenü"><a href="#start">Beiträge</a><details id="projekte"><summary>KI-Projekte</summary><div><a href="#trend-radar">Trend Radar</a><a href="#vollkostenvergleich">Vollkostenvergleich</a></div></details><a href="#ueber-mich">Über mich</a></nav>
 <a class="btn" href="#start" data-link="linkedin">Auf LinkedIn folgen</a>
 </div></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#212F46" stroke-width="3.5"/><path d="M6 26a14 14 0 0 1 28 0Z" fill="#c3dab9"/><path d="M10.500 26a9.500 9.500 0 0 1 19 0Z" fill="#599045"/><path d="M15 26a5 5 0 0 1 10 0Z" fill="#F2C63F"/><path d="M4 26H36" stroke="#212F46" stroke-width="3.500"/></symbol></svg>
@@ -194,12 +197,15 @@ const V=['start','trend-radar','vollkostenvergleich','ueber-mich'];
 function show(){
  const h=location.hash.slice(1),v=V.includes(h)?h:'start';
  V.forEach(x=>$('v-'+x).hidden=x!==v);
- document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+(v==='vollkostenvergleich'?'trend-radar':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='trend-radar'&&!$('radar').getAttribute('src'))$('radar').src='energy-trend-radar/index.html';
  if(v==='vollkostenvergleich'&&!$('kosten').getAttribute('src'))$('kosten').src='vollkostenvergleich/index.html';
+ $('projekte').open=false;$('projekte').firstChild.classList.toggle('on',!!$('projekte').querySelector('[aria-current]'));
  scrollTo(0,0);
 }
 addEventListener('hashchange',show);
+/* Projektmenü schließen: Klick daneben, Klick auf einen Eintrag, Fokus weiter oder Escape */
+{const m=$('projekte');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('a'))m.open=false});m.addEventListener('focusout',e=>{if(e.relatedTarget&&!m.contains(e.relatedTarget))m.open=false});m.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.firstChild.focus()}});addEventListener('blur',()=>m.open=false)}
 addEventListener('message',e=>{if(e.source===$('radar').contentWindow&&e.data&&e.data.radarHeight>300)$('radar').style.height=Math.ceil(e.data.radarHeight)+'px'});
 addEventListener('message',e=>{if(e.source===$('kosten').contentWindow&&e.data&&e.data.toolHeight>300)$('kosten').style.height=Math.ceil(e.data.toolHeight)+'px'});
 document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u)a.href=u;else a.hidden=true});
