@@ -7,7 +7,7 @@ const LINKS = {
   github: "https://github.com/edudealz/produktenergie"
 };
 
-/* Beiträge. Der oberste erscheint groß. Suche und Kategorien erscheinen ab vier Beiträgen.
+/* Beiträge. Eigene Projekte (link beginnt mit #) erscheinen groß. Suche und Kategorien erscheinen ab vier Beiträgen.
    Neuer Beitrag: einen Block von { bis }, kopieren, darunter einfügen und anpassen.
    link: eine Adresse wie "https://www.linkedin.com/..." oder eine eigene Seite wie "mein-beitrag.html" */
 const BEITRAEGE = [
