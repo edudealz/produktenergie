@@ -17,4 +17,10 @@ const BEITRAEGE = [
     kategorie: "KI-Projekte",
     link: "#trend-radar"
   },
+  {
+    titel: "Vollkostenvergleich Heizung",
+    text: "Vier Heizungen über die ganze Nutzungsdauer: Investition, Förderung, Energie, CO₂ und Wartung. Mit drei Preisszenarien und offenen Annahmen.",
+    kategorie: "KI-Projekte",
+    link: "#vollkostenvergleich"
+  },
 ];

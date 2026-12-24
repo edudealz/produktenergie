@@ -107,20 +107,25 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-dec
 .head h1{font-size:clamp(34px,5vw,52px);margin-bottom:12px}.head p{max-width:58ch;font-size:18px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
 @media(max-width:760px){.head .w{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}
-#radar{display:block;width:100%;border:0;height:1500px}
+#radar,#kosten{display:block;width:100%;border:0;height:1500px}
 .steps{background:var(--g3);padding-block:44px}
 .steps h2{font-size:30px;margin-bottom:20px}
 .steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
 .steps h3{font-size:20px;margin-bottom:4px}
 @media(max-width:760px){.steps ol{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="head"><div class="w"><div><h1>Energy Trend Radar</h1><p>Welche PV-Trends Solarteure jetzt ins Angebot nehmen sollten und welche warten können: 29 Trends in vier Ringen, jeder mit Begründung und nächstem Schritt.</p></div><div class="acts"><a class="btn" href="#trend-radar" data-link="github">Code auf GitHub</a></div></div></section>
+<section class="head"><div class="w"><div><h1>Energy Trend Radar</h1><p>Welche PV-Trends Solarteure jetzt ins Angebot nehmen sollten und welche warten können: 29 Trends in vier Ringen, jeder mit Begründung und nächstem Schritt.</p></div><div class="acts"><a class="btn" href="#vollkostenvergleich">Zum Vollkostenvergleich</a><a class="btn" href="#trend-radar" data-link="github">Code auf GitHub</a></div></div></section>
 <div class="w"><iframe id="radar" title="Interaktiver Energy Trend Radar"></iframe></div>
 <section class="steps"><div class="w"><h2>So nutzt du ihn für dein eigenes Thema</h2><ol>
 <li><h3>Repository kopieren</h3><p>Der Radar ist eine einzige HTML-Datei. Er läuft ohne Server und ohne Installation.</p></li>
 <li><h3>Trends eintragen</h3><p>Name, Segment, Ring, Bewegung, Begründung, Empfehlung und Quelle stehen oben im Datenblock.</p></li>
 <li><h3>Veröffentlichen</h3><p>GitHub Pages schaltet ihn kostenlos online. Danach kannst du ihn in jede Website einbetten.</p></li>
 </ol></div></section>
+</div>
+
+<div id="v-vollkostenvergleich" hidden>
+<section class="head"><div class="w"><div><h1>Vollkostenvergleich Heizung</h1><p>Der Angebotspreis ist nur ein Teil der Rechnung. Vergleiche vier Heizungen über die ganze Nutzungsdauer: mit Förderung, Energie, CO₂-Preis, Gasnetz und Wartung.</p></div><div class="acts"><a class="btn" href="#trend-radar">Zum Trend Radar</a><a class="btn" href="#vollkostenvergleich" data-link="github">Code auf GitHub</a></div></div></section>
+<div class="w"><iframe id="kosten" title="Vollkostenvergleich für Heizungen"></iframe></div>
 </div>
 
 <div id="v-ueber-mich" hidden>
@@ -152,7 +157,7 @@ footer .end{margin-top:28px;font-size:14px;color:#d5dce8}
 </style>
 <footer><div class="w"><div class="cols">
 <div><a class="logo" href="#start"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>Produktenergie</a><p>KI-Produkte für die Energiewirtschaft, offen gebaut.</p></div>
-<div><h2>Inhalte</h2><a href="#start">Beiträge</a><a href="#trend-radar">Energy Trend Radar</a></div>
+<div><h2>Inhalte</h2><a href="#start">Beiträge</a><a href="#trend-radar">Energy Trend Radar</a><a href="#vollkostenvergleich">Vollkostenvergleich</a></div>
 <div><h2>Mehr</h2><a href="#ueber-mich">Über mich</a><a href="https://www.chinergy.de">Chinergy</a></div>
 <div><h2>Rechtliches</h2><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
 </div><p class="end">© 2026 Produktenergie</p></div></footer>
@@ -170,8 +175,9 @@ const PICS=[pic(G,`<rect x="60" y="52" width="240" height="180" rx="10" fill="#f
 pic(B,[150,190,120,210,165,235].map((w,i)=>`<rect x="40" y="${60+i*21}" width="${w}" height="14" rx="3" fill="${i==5?S:i%2?G:N}"/>`).join('')),
 pic(N,`<path d="M30 165C90 165 110 60 180 60S270 165 330 165Z" fill="${S}"/><path d="M30 160C100 170 120 78 188 72S262 150 330 158" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 8"/><path d="M30 166H330" stroke="${A}" stroke-width="4"/>`),
 pic(S,`<path d="M0 160H360V200H0Z" fill="${G}"/>${[50,150,250].map((x,i)=>`<path d="M${x} 160V112L${x+32} 84L${x+64} 112V160Z" fill="#fff"/><path d="M${x-7} 116L${x+32} 80L${x+71} 116" fill="none" stroke="${N}" stroke-width="9"/><rect x="${x+24}" y="130" width="17" height="30" fill="${N}"/>`).join('')}<path d="M82 72C110 40 154 40 182 72C210 40 254 40 282 72" fill="none" stroke="${N}" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>`)];
+const KOSTEN=pic(C,[[150,40,60,0],[70,90,95,30],[110,60,40,0],[60,30,130,20]].map((b,i)=>{let x=40;return b.map((w,j)=>{const s=`<rect x="${x}" y="${56+i*32}" width="${Math.max(w-2,0)}" height="22" fill="${[N,A,G,S][j]}"/>`;x+=w;return s}).join('')}).join(''));
 let k=0;
-const POSTS=BEITRAEGE.map((b,i)=>({t:b.titel,s:b.text,c:b.kategorie,u:b.link,first:i===0,p:b.link==="#trend-radar"?RADAR:PICS[k++%PICS.length]}));
+const POSTS=BEITRAEGE.map((b,i)=>({t:b.titel,s:b.text,c:b.kategorie,u:b.link,first:i===0,p:b.link==="#trend-radar"?RADAR:b.link==="#vollkostenvergleich"?KOSTEN:PICS[k++%PICS.length]}));
 let cat='Alle',q='';
 const CATS=['Alle',...new Set(POSTS.map(p=>p.c))];
 $('filter').hidden=POSTS.length<4;
@@ -184,16 +190,18 @@ function list(){
 }
 $('tags').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.textContent;list();[...$('tags').children].find(x=>x.textContent===cat).focus()}};
 $('find').oninput=e=>{q=e.target.value;list()};
-const V=['start','trend-radar','ueber-mich'];
+const V=['start','trend-radar','vollkostenvergleich','ueber-mich'];
 function show(){
  const h=location.hash.slice(1),v=V.includes(h)?h:'start';
  V.forEach(x=>$('v-'+x).hidden=x!==v);
- document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+(v==='vollkostenvergleich'?'trend-radar':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='trend-radar'&&!$('radar').getAttribute('src'))$('radar').src='energy-trend-radar/index.html';
+ if(v==='vollkostenvergleich'&&!$('kosten').getAttribute('src'))$('kosten').src='vollkostenvergleich/index.html';
  scrollTo(0,0);
 }
 addEventListener('hashchange',show);
 addEventListener('message',e=>{if(e.source===$('radar').contentWindow&&e.data&&e.data.radarHeight>300)$('radar').style.height=Math.ceil(e.data.radarHeight)+'px'});
+addEventListener('message',e=>{if(e.source===$('kosten').contentWindow&&e.data&&e.data.toolHeight>300)$('kosten').style.height=Math.ceil(e.data.toolHeight)+'px'});
 document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u)a.href=u;else a.hidden=true});
 list();show();
 }

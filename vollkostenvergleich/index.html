@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<base target="_blank">
+<title>Vollkostenvergleich Heizung: Produktenergie</title>
+<meta name="description" content="Vergleicht Gasheizung, Wärmepumpe, Pelletheizung und Fernwärme über die Nutzungsdauer: Investition, Förderung, Energie, CO₂, Netz und Wartung. Alle Annahmen sind offen und änderbar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Figtree;src:url(../schrift/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--navy:#212F46;--green:#599045;--deep:#3f6d2f;--sun:#F2C63F;--g3:#e6f0e1;--soft:#4d5a70;--line:#d3d9e2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.5 Figtree,Arial,sans-serif}
+main{max-width:1160px;margin:auto;padding:28px 16px 40px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin-bottom:20px}
+h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+h3{font-size:18px;font-weight:700}
+a{color:var(--deep);font-weight:600;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--navy)}
+[hidden]{display:none!important}
+.top{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px 40px;align-items:start}
+.box{background:var(--g3);border-radius:12px;padding:20px}
+.f{display:block;margin-top:12px}
+.f>span{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.f small,.hint{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:4px}
+input[type=number],select{width:100%;height:44px;border:1.5px solid #7b879b;border-radius:8px;background:#fff;padding:0 10px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;min-height:44px}
+.check input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--navy)}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600;font-size:15px;margin-bottom:4px}
+.seg{display:flex}
+.seg label{flex:1;position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:1.5px solid var(--navy);margin-left:-1.5px;background:#fff;font-weight:600;font-size:15px}
+.seg label:first-of-type span{border-radius:8px 0 0 8px;margin-left:0}.seg label:last-of-type span{border-radius:0 8px 8px 0}
+.seg input:checked+span{background:var(--navy);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.sum{font-size:18px;max-width:62ch;margin-bottom:16px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0 0 14px;padding:0;font-size:14px}
+.key li{display:flex;align-items:center;gap:7px}.key i{width:14px;height:14px;border-radius:3px}
+.bar{margin-bottom:16px}
+.bar p{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:5px}
+.stack{display:flex;gap:2px;height:30px}
+.stack i{display:block;height:100%}.stack i:last-child{border-radius:0 4px 4px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);vertical-align:bottom;font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:700;border-bottom:2px solid var(--navy);hyphens:manual}
+tr.t th,tr.t td{font-weight:700}
+tr.on{background:var(--g3)}tr.on th:first-child{padding-left:6px}
+section{margin-top:44px}
+.lead{color:var(--soft);max-width:70ch;margin-bottom:16px}
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sys>div{border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.sys .f>span{font-size:14px}
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px;margin-bottom:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+ul.src{margin:8px 0 0;padding-left:20px}ul.src li{margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btns button{min-height:44px;padding:0 18px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;font-weight:700;cursor:pointer}
+.btns button:first-child{background:var(--navy);color:#fff}
+#tip{position:fixed;z-index:9;background:var(--navy);color:#fff;padding:6px 11px;border-radius:6px;font-size:14px;pointer-events:none;max-width:240px}
+.foot{font-size:14px;color:var(--soft);margin-top:32px;max-width:80ch}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.sys,.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two,.sys{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 3px}}
+@media print{.btns,#tip{display:none}main{padding:0}.stack i,.key i,.box,tr.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sys>div,.bar,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Vollkostenvergleich Heizung</h1>
+<div class="top">
+<form class="box" id="form" aria-label="Angaben zum Gebäude">
+<h2>Dein Gebäude</h2>
+<fieldset class="f"><legend>Nutzung</legend><div class="seg"><label><input type="radio" name="use" value="self" checked><span>Selbst genutzt</span></label><label><input type="radio" name="use" value="rent"><span>Vermietet</span></label></div></fieldset>
+<label class="f"><span>Wohnfläche in m²</span><input type="number" id="area" min="20" max="10000"></label>
+<label class="f"><span>Wärmebedarf in kWh pro Jahr</span><input type="number" id="heat" min="1000" max="2000000"><small>Heizung und Warmwasser. Bei einer alten Gasheizung grob: Gasverbrauch mal 0,85.</small></label>
+<label class="f"><span>Zahl der Wohnungen</span><input type="number" id="units" min="1" max="200"></label>
+<label class="f"><span>Betrachtete Jahre ab 2027</span><input type="number" id="years" min="5" max="30"></label>
+<h3 style="margin-top:24px">Förderung</h3>
+<label class="f"><span>Antrag bei der KfW</span><select id="when"><option value="a">bis 31. Januar 2027</option><option value="b">ab 1. Februar 2027</option></select></label>
+<div id="bonus">
+<label class="check"><input type="checkbox" id="old"><span>Klimabonus: Eine funktionierende Heizung mit Öl, Kohle oder Gas wird ersetzt. Eine zentrale Gasheizung muss 20 Jahre alt sein.</span></label>
+<label class="f"><span>Zu versteuerndes Haushaltseinkommen</span><select id="inc"><option value="0">über 50.000 €</option><option value="10">40.001 bis 50.000 €</option><option value="30">30.001 bis 40.000 €</option><option value="40">bis 30.000 €</option></select><small>Mit einem Kind unter 18 gelten um 10.000 € höhere Grenzen.</small></label>
+</div>
+<p class="hint" id="bonusHint"></p>
+</form>
+
+<div>
+<h2 id="resH"></h2>
+<fieldset style="margin-bottom:16px;max-width:420px"><legend>Szenario für Energie- und CO₂-Preise</legend><div class="seg" id="scen"></div></fieldset>
+<p class="sum" id="sum" aria-live="polite"></p>
+<ul class="key" id="key"></ul>
+<div id="bars"></div>
+<div class="scroll"><table id="tab"></table></div>
+<p class="hint">Beträge in Euro, auf 100 € gerundet. Kleine Abweichungen in der Summe entstehen durch das Runden.</p>
+<div class="btns"><button type="button" id="print">Drucken oder als PDF speichern</button><button type="button" id="reset">Werte zurücksetzen</button></div>
+</div>
+</div>
+
+<section id="split"><h2>Wer trägt was bei Vermietung?</h2>
+<p class="lead" id="splitT"></p>
+<div class="scroll"><table id="splitTab"></table></div></section>
+
+<section><h2>Alle drei Szenarien im Vergleich</h2>
+<p class="lead">Niemand kennt die Preise der nächsten 20 Jahre. Die Szenarien zeigen, wie stark das Ergebnis an ihnen hängt. Sie sind keine Prognosen.</p>
+<div class="scroll"><table id="scenTab"></table></div></section>
+
+<section><h2>Annahmen ändern</h2>
+<p class="lead">Trage deine Angebote und Tarife ein. Alle Preise sind Bruttopreise. Die Werte beim Start sind Richtwerte für ein Einfamilienhaus.</p>
+<h3 id="pathH"></h3>
+<div class="paths" id="paths"></div>
+<div class="sys" id="sys"></div></section>
+
+<section><h2>Woher die Zahlen kommen</h2>
+<div class="two">
+<div><h3>Mit Quelle</h3><ul class="src">
+<li>Förderung: 30 % Grundförderung, 16 % Klimabonus, bis 40 % Einkommensbonus, höchstens 28.000 € für die erste Wohnung. Ab 1. Februar 2027 sind es 12 % Klimabonus und 27.250 €. <a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/">KfW 458</a></li>
+<li>Gaspreis 12,23 ct/kWh, Oktober 2026: <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-gaspreisanalyse/">BDEW</a>. Gasnetz 2,41 ct/kWh: <a href="https://www.smard.de/page/home/topic-article/444/221452/einzelhandelsdaten-strom-und-gas">SMARD</a></li>
+<li>Pellets 9,24 ct/kWh, November 2026: <a href="https://42watt.de/magazin/pelletpreise">DEPI über 42watt</a></li>
+<li>Fernwärme 17 ct/kWh, Median von Netzen für Mehrfamilienhäuser, Spanne 8 bis 39 ct: <a href="https://www.netz-trends.de/fernwaerme-preise-aufsicht-dezember-2026/">vzbv über Netz-Trends</a></li>
+<li>Wärmepumpenstrom 24 ct/kWh, Jahresarbeitszahl 3,4, Investition und Wartung als Mitte der genannten Spannen: <a href="https://reduco.ai/blog/heizung/heizungsarten-vergleich">Reduco</a>. Wartung der Wärmepumpe: <a href="https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/kosten-und-foerderung-womit-muss-ich-bei-einer-waermepumpe-rechnen-113967">Verbraucherzentrale</a></li>
+<li>CO₂-Preis 2027: oberes Ende des geplanten Korridors von 55 bis 65 € pro Tonne. <a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1218118">Bundestag</a></li>
+<li>CO₂ je kWh Erdgas: 0,181 kg, bezogen auf den Brennwert. <a href="https://www.gesetze-im-internet.de/ebev_2030/anlage_2.html">EBeV 2030</a></li>
+<li>Pflichtanteil klimafreundlicher Brennstoffe bei neuen Gasheizungen: 10 % ab 2029, 15 % ab 2030, 30 % ab 2035, 60 % ab 2040. <a href="https://www.thermondo.de/info/rat/gas/bio-treppe/">Thermondo</a></li>
+<li>Aufteilung bei Vermietung: <a href="https://www.gmodg.bund.de/GModG/DE/ErgaenzendeRegelungen/Mieterschutz/Mieterschutz.html">GModG-Infoportal</a> und <a href="https://www.gesetze-im-internet.de/co2kostaufg/anlage.html">CO2KostAufG</a></li>
+</ul></div>
+<div><h3>Eigene Annahmen</h3><ul class="src">
+<li>Alle Preissteigerungen und der CO₂-Preis 2040. Der CO₂-Preis steigt von 2027 an gleichmäßig.</li>
+<li>Aufpreis für Biomethan: 6 ct/kWh. Veröffentlichte Werte liegen weit auseinander.</li>
+<li>Ersatzteile: 1 % der Investition pro Jahr. Wartung und Ersatzteile werden jedes Jahr 2 % teurer.</li>
+<li>Grundpreis für den Wärmepumpentarif: 140 € im Jahr.</li>
+<li>Nutzungsgrad: Gas 92 %, Pellets 88 %, Fernwärme 100 %.</li>
+</ul>
+<h3 style="margin-top:24px">Was der Vergleich nicht zeigt</h3><ul class="src">
+<li>Zinsen, Kredite, Steuern, Restwert und Mieterhöhungen nach einer Modernisierung.</li>
+<li>Kosten für Dämmung, neue Heizkörper oder eine größere Elektroanlage. Trage sie bei der Investition ein.</li>
+<li>Netzentgelte für Strom und CO₂-Kosten der Fernwärme. Sie stecken schon im Preis pro kWh.</li>
+<li>Regionale Zuschüsse. Für Wärmepumpen von außerhalb der EU ist ab 2027 eine kleinere Grundförderung geplant.</li>
+</ul></div>
+</div>
+<p class="foot">Stand: 24. Dezember 2026. Das Ergebnis ist eine Entscheidungsgrundlage und kein Urteil. Es ersetzt keine Energie-, Rechts- oder Förderberatung. Deine Eingaben bleiben in deinem Browser.</p>
+</section>
+</main>
+<div id="tip" hidden></div>
+<script>
+{
+/* ANNAHMEN: Startwerte. Quellen stehen unten auf der Seite. Preise brutto in ct/kWh, Kosten in Euro. */
+const START={
+ b:{use:'self',area:130,heat:16000,units:1,years:20,when:'a',old:true,inc:0},
+ scen:'mid',
+ /* energy, grid: Steigerung in % pro Jahr. co2: Euro pro Tonne im Jahr 2040. bio: Aufpreis Biomethan in ct/kWh */
+ paths:{low:{energy:0,grid:2,co2:80,bio:6},mid:{energy:2,grid:4,co2:150,bio:6},high:{energy:4,grid:6,co2:250,bio:6}},
+ sys:[
+  {n:'Gasheizung',s:'Gas',inv:8500,price:12.23,grid:2.41,eff:92,fix:0,main:250,rep:85,gas:true},
+  {n:'Luft-Wasser-Wärmepumpe',s:'Wärme\u00adpumpe',inv:33500,price:24,eff:3.4,fix:140,main:225,rep:335,fund:true,hp:true},
+  {n:'Pelletheizung',s:'Pellets',inv:31500,price:9.24,eff:88,fix:0,main:400,rep:315,fund:true},
+  {n:'Fernwärme',s:'Fern\u00adwärme',inv:11500,price:17,eff:100,fix:0,main:0,rep:115,fund:true}
+ ]};
+const FUND={a:{klima:16,first:28000},b:{klima:12,first:27250}};
+const CO2_KWH=.0558*3.6*.903, CO2_2026=65, CO2_2027=65, VAT=1.19, Y0=2027;
+const BIO=y=>y>=2040?.6:y>=2035?.3:y>=2030?.15:y>=2029?.1:0;
+const STAGE=x=>x>=52?.95:x<12?0:(Math.floor((x-12)/5)+1)/10;
+const SC=[['low','Niedrig'],['mid','Mittel'],['high','Hoch']];
+const POS=[['inv','Investition nach Förderung','#212F46'],['main','Wartung und Ersatzteile','#8793a8'],['grid','Gasnetz','#c3dab9'],['energy','Energie und Brennstoff','#599045'],['co2','CO₂-Preis','#F2C63F']];
+
+/* RECHNUNG */
+function rate(b){const f=FUND[b.when],own=b.use==='self'&&b.units===1;
+ if(!own)return 30;return Math.min(30+(b.old?f.klima:0)+b.inc,b.inc===40?80:70)}
+const cap=b=>FUND[b.when].first+15000*Math.min(b.units-1,5)+8000*Math.max(b.units-6,0);
+function calc(b,s,p){
+ const grant=s.fund?Math.min(s.inv,cap(b))*rate(b)/100:0;
+ const r={inv:s.inv-grant,grant,main:0,energy:0,grid:0,co2:0,owner:s.inv-grant,tenant:0};
+ const use=b.heat/(s.hp?s.eff:s.eff/100);
+ const co2ct=t=>CO2_KWH*t/1000*100*VAT;
+ const base=s.gas?Math.max(s.price-s.grid-co2ct(CO2_2026),0):s.price;
+ for(let i=0;i<b.years;i++){
+  const y=Y0+i,e=(1+p.energy/100)**i,m=1.02**i,bio=s.gas?BIO(y):0;
+  const main=s.main*m,rep=s.rep*m;
+  const bioCost=use*bio*(base+p.bio)*e/100;
+  const energy=use*(1-bio)*base*e/100+bioCost+s.fix*e;
+  const grid=s.gas?use*s.grid*(1+p.grid/100)**i/100:0;
+  const price=Math.max(CO2_2027+(p.co2-CO2_2027)*i/13,0);
+  const co2=s.gas?use*(1-bio)*co2ct(price)/100:0;
+  const half=y>=2028?.5:0;
+  const own=s.gas?grid*half+co2*(half||STAGE(use*CO2_KWH/b.area))+(bio?bioCost*.5*Math.min(bio,.3)/bio:0):0;
+  r.main+=main+rep;r.energy+=energy;r.grid+=grid;r.co2+=co2;
+  r.owner+=rep+own;r.tenant+=main+energy+grid+co2-own;
+ }
+ r.sum=r.inv+r.main+r.energy+r.grid+r.co2;return r;
+}
+
+/* ANZEIGE */
+const $=i=>document.getElementById(i),copy=x=>JSON.parse(JSON.stringify(x));
+const eur=x=>(Math.round(x/100)*100).toLocaleString('de-DE'),num=x=>x.toLocaleString('de-DE');
+let st=copy(START);
+const FIELDS=[['inv','Investition in €',0,2e6],['price','Preis in ct/kWh',0,200],['grid','davon Gasnetz in ct/kWh',0,50],['eff','Nutzungsgrad in %',50,120],['fix','Grundpreis in € pro Jahr',0,1e5],['main','Wartung in € pro Jahr',0,1e5],['rep','Ersatzteile in € pro Jahr',0,1e5]];
+const PATHS=[['energy','Energiepreise, % pro Jahr',-10,20],['grid','Gasnetz, % pro Jahr',-10,30],['co2','CO₂-Preis 2040 in € pro Tonne',0,1000],['bio','Aufpreis Biomethan in ct/kWh',0,50]];
+const field=(l,v,lo,hi,d)=>`<label class="f"><span>${l}</span><input type="number" step="any" min="${lo}" max="${hi}" value="${v}" ${d}></label>`;
+function paths(){const p=st.paths[st.scen];$('pathH').textContent=`Preispfad im Szenario „${SC.find(x=>x[0]===st.scen)[1]}“`;$('paths').innerHTML=PATHS.map(([k,l,a,z])=>field(l,p[k],a,z,`data-p="${k}"`)).join('')}
+function inputs(){
+ for(const k of ['area','heat','units','years','when','inc'])$(k).value=st.b[k];
+ $('old').checked=st.b.old;document.querySelector(`[name=use][value=${st.b.use}]`).checked=true;
+ $('scen').innerHTML=SC.map(([k,l])=>`<label><input type="radio" name="scen" value="${k}" ${k===st.scen?'checked':''}><span>${l}</span></label>`).join('');
+ $('sys').innerHTML=st.sys.map((s,i)=>`<div><h3>${s.n}</h3>${FIELDS.filter(f=>f[0]!=='grid'||s.gas).map(([k,l,a,z])=>s.hp&&k==='eff'?field('Jahresarbeitszahl',s[k],1.5,7,`data-s="${i}" data-k="${k}"`):field(l,s[k],a,z,`data-s="${i}" data-k="${k}"`)).join('')}</div>`).join('');
+ paths();
+}
+const head=t=>`<thead><tr><th scope="col">${t}</th>${st.sys.map(s=>`<th scope="col">${s.s}</th>`).join('')}</tr></thead>`;
+const row=(l,v,c='')=>`<tr class="${c}"><th scope="row">${l}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+function render(){
+ const b=st.b,own=b.use==='self'&&b.units===1,all=Object.fromEntries(SC.map(([k])=>[k,st.sys.map(s=>calc(b,s,st.paths[k]))])),R=all[st.scen];
+ const max=Math.max(...R.map(r=>r.sum),1),name=SC.find(x=>x[0]===st.scen)[1];
+ $('bonus').hidden=!own;
+ $('bonusHint').textContent=own?`Gerechnet wird mit ${rate(b)} % auf höchstens ${num(cap(b))} €. Die Gasheizung bekommt keine Förderung.`:`Gerechnet wird mit 30 % Grundförderung auf höchstens ${num(cap(b))} €. ${b.use==='self'?'Boni einzelner Selbstnutzer in einer Eigentümergemeinschaft kommen dazu, sind hier aber nicht enthalten.':'Boni gibt es nur für selbst genutzte Wohnungen.'}`;
+ $('resH').textContent=`Kosten über ${b.years} Jahre`;
+ const low=k=>all[k].reduce((a,r,i)=>r.sum<all[k][a].sum?i:a,0),L=SC.map(([k])=>low(k)),me=low(st.scen);
+ $('sum').textContent=`Mit deinen Angaben hat im Szenario „${name}“ diese Heizung die niedrigsten Vollkosten: ${st.sys[me].n}, rund ${eur(R[me].sum)} €. `+(L.every(x=>x===me)?'Das gilt in allen drei Szenarien.':'In einem anderen Szenario liegt eine andere Heizung vorn.');
+ $('key').innerHTML=POS.map(p=>`<li><i style="background:${p[2]}"></i>${p[1]}</li>`).join('');
+ $('bars').innerHTML=R.map((r,i)=>`<div class="bar"><p><span>${st.sys[i].n}</span><span>${eur(r.sum)} €</span></p><div class="stack" style="width:${r.sum/max*100}%" aria-hidden="true">${POS.filter(p=>r[p[0]]>0).map(p=>`<i style="flex:${r[p[0]]} 0 0;background:${p[2]}" data-t="${p[1]}: ${eur(r[p[0]])} €"></i>`).join('')}</div></div>`).join('');
+ $('tab').innerHTML=head('Position')+'<tbody>'+row('Angebotspreis',st.sys.map(s=>eur(s.inv)))+row('Förderung',R.map(r=>r.grant?'−'+eur(r.grant):'0'))+POS.map(p=>row(p[1],R.map(r=>eur(r[p[0]])))).join('')+row('Vollkosten',R.map(r=>eur(r.sum)),'t')+row('pro Jahr',R.map(r=>eur(r.sum/b.years)))+row('pro m² und Monat',R.map(r=>(r.sum/b.years/12/b.area).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})))+'</tbody>';
+ $('scenTab').innerHTML=head('Szenario')+'<tbody>'+SC.map(([k,l])=>row(l,all[k].map(r=>eur(r.sum)),k===st.scen?'on t':'')).join('')+'</tbody>';
+ $('split').hidden=b.use!=='rent';
+ $('splitT').textContent=`Szenario „${name}“. Bei einer neuen Gasheizung im Bestand tragen Vermieter ab 2028 die Hälfte von Gasnetz und CO₂-Preis. Ab 2029 kommt die Hälfte der Kosten für den Pflichtanteil klimafreundlicher Brennstoffe dazu, bis zu 30 % des Verbrauchs. Investition und Ersatzteile zählen hier zum Vermieter, die Wartung zu den Mietern. Härtefälle, Heizungsausfälle, CO₂-Kosten der Fernwärme und Mieterhöhungen sind nicht enthalten.`;
+ $('splitTab').innerHTML=head('Euro')+'<tbody>'+row('Vermieter',R.map(r=>eur(r.owner)))+row('Mieter',R.map(r=>eur(r.tenant)))+row('Vollkosten',R.map(r=>eur(r.sum)),'t')+'</tbody>';
+}
+/* Ungültige Eingaben verändern das Ergebnis nicht. Beim Verlassen des Felds erscheint wieder der gültige Wert. */
+const val=e=>e.value!==''&&e.validity.valid?+e.value:null;
+document.addEventListener('input',e=>{
+ const t=e.target,d=t.dataset;
+ if(t.name==='use')st.b.use=t.value;
+ else if(t.name==='scen'){st.scen=t.value;paths()}
+ else if(t.id==='old')st.b.old=t.checked;
+ else if(t.id==='when')st.b.when=t.value;
+ else if(t.id==='inc')st.b.inc=+t.value;
+ else{const v=val(t);if(v===null)return;
+  if(d.k)st.sys[d.s][d.k]=v;else if(d.p)st.paths[st.scen][d.p]=v;else if(t.id in st.b)st.b[t.id]=v}
+ render();
+});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.type==='number'&&val(t)===null)t.value=d.k?st.sys[d.s][d.k]:d.p?st.paths[st.scen][d.p]:st.b[t.id]});
+$('form').onsubmit=e=>e.preventDefault();
+$('reset').onclick=()=>{st=copy(START);inputs();render()};
+$('print').onclick=()=>print();
+$('bars').onpointermove=e=>{const t=e.target.dataset.t,p=$('tip');p.hidden=!t;if(t){p.textContent=t;p.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';p.style.top=e.clientY+16+'px'}};
+$('bars').onpointerleave=()=>$('tip').hidden=true;
+inputs();render();
+/* Meldet die Seitenhöhe an die Startseite, damit der iframe mitwächst. */
+if(parent!==window){document.querySelector('h1').hidden=true;new ResizeObserver(()=>parent.postMessage({toolHeight:document.body.offsetHeight},'*')).observe(document.body)}
+}
+</script>
+</body>
+</html>
